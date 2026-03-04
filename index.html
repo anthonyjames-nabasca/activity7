@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS cursor property in jQuery- Activity 7</title>
+
+  <!-- jQuery CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+
+  <style>
+    body{
+      font-family: "Times New Roman", serif;
+      margin: 0;
+      padding: 28px 22px;
+      background: #fff;
+      color: #000;
+    }
+
+    h2{
+      margin: 0 0 8px 0;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .instructions{
+      font-size: 14px;
+      line-height: 1.35;
+      margin: 0 0 18px 0;
+      max-width: 760px;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(2, 280px);
+      gap: 28px 36px;
+      align-items: start;
+      justify-content: start;
+    }
+
+    .card{
+      width: 280px;
+    }
+
+    .imgWrap{
+      width: 280px;
+      height: 280px;
+      overflow: hidden;
+      border: 1px solid #cfcfcf;
+      background: #f4f4f4;
+    }
+
+    .imgWrap img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* crops nicely like the sample */
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .clickedText{
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    /* optional: keep layout similar to screenshot */
+    @media (max-width: 640px){
+      .grid{ grid-template-columns: 1fr; }
+      .card, .imgWrap{ width: 100%; }
+      .imgWrap{ height: 320px; }
+    }
+  </style>
+</head>
+
+<body>
+  <h2>CSS cursor property in jQuery</h2>
+
+  <!-- Use the same picture in all boxes (like the sample page layout) -->
+  <div class="grid">
+    <div class="card">
+      <div class="imgWrap"><img class="pic" src="anthonyjames.jpg" alt="Profile"></div>
+      <div class="clickedText">Clicked: <span class="count">0</span></div>
+    </div>
+
+    <div class="card">
+      <div class="imgWrap"><img class="pic" src="anthonyjames.jpg" alt="Profile"></div>
+      <div class="clickedText">Clicked: <span class="count">0</span></div>
+    </div>
+
+    <div class="card">
+      <div class="imgWrap"><img class="pic" src="anthonyjames.jpg" alt="Profile"></div>
+      <div class="clickedText">Clicked: <span class="count">0</span></div>
+    </div>
+
+    <div class="card">
+      <div class="imgWrap"><img class="pic" src="anthonyjames.jpg" alt="Profile"></div>
+      <div class="clickedText">Clicked: <span class="count">0</span></div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      // each image has its own counter
+      $(".card").each(function () {
+        let clicks = 0;
+        const $card = $(this);
+        const $img = $card.find(".pic");
+        const $count = $card.find(".count");
+
+        function updateHoverCursor() {
+          // if clicks is 5 -> wait cursor on hover, otherwise crosshair
+          $img.css("cursor", (clicks === 5) ? "wait" : "crosshair");
+        }
+
+        // Hover behavior
+        $img.on("mouseenter", function () {
+          updateHoverCursor();
+        });
+
+        $img.on("mouseleave", function () {
+          $(this).css("cursor", "auto");
+        });
+
+        // Click counting + reset rule
+        $img.on("click", function () {
+          if (clicks === 5) {
+            // clicked again after reaching 5 -> back to 1
+            clicks = 1;
+          } else {
+            clicks++;
+          }
+
+          $count.text(clicks);
+
+          // if still hovering, reflect cursor immediately
+          updateHoverCursor();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
